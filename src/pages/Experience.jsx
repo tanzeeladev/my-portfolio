@@ -62,8 +62,9 @@ const skills = [
 const ExpertisePage = () => {
   return (
     <section style={{ padding: "80px 0", maxWidth: "1200px", margin: "0 auto", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-      {/* Header */}
-      <div style={{ textAlign: "center", marginBottom: "60px" }}>
+      
+      {/* Header Section */}
+      <div style={{ textAlign: "center", marginBottom: "60px", padding: "0 20px" }}>
         <span style={{
           fontSize: "12px",
           fontWeight: "800",
@@ -71,27 +72,43 @@ const ExpertisePage = () => {
           textTransform: "uppercase",
           color: "#6366f1",
           background: "#f5f3ff",
-          padding: "6px 16px",
-          borderRadius: "100px"
+          padding: "8px 20px",
+          borderRadius: "100px",
+          display: "inline-block"
         }}>
-          Expertise
+          SERVICES
         </span>
+
+        {/* Fixed Heading with proper word spacing */}
         <h2 style={{
-          fontSize: "48px",
+          fontSize: "clamp(36px, 6vw, 56px)",
           fontWeight: "900",
           color: "#0f172a",
-          marginTop: "16px",
-          letterSpacing: "-2px"
+          marginTop: "24px",
+          letterSpacing: "-0.03em", // Tight but not overlapping
+          lineHeight: "1.1",
+          display: "flex",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          columnGap: "18px", // Explicit space between words
+          rowGap: "10px"
         }}>
-          Technical <span style={{ color: "#6366f1" }}>Capabilities.</span>
+          <span>What I Can</span>
+          <span style={{ 
+            background: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+          }}>
+            Do For You
+          </span>
         </h2>
       </div>
 
-      {/* Grid */}
+      {/* Grid Section */}
       <div style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-        gap: "24px",
+        gap: "30px",
         padding: "0 20px"
       }}>
         {skills.map((skill, i) => (
@@ -112,44 +129,43 @@ const SkillCard = ({ skill }) => {
       style={{
         background: "#ffffff",
         borderRadius: "32px",
-        padding: "40px",
-        border: `1px solid ${isHovered ? skill.accent : "#f1f5f9"}`,
+        padding: "45px",
+        border: "1px solid #f1f5f9",
         boxShadow: isHovered 
-          ? `0 25px 50px -12px ${skill.accent}20` 
-          : "0 10px 30px -15px rgba(0,0,0,0.05)",
-        transform: isHovered ? "translateY(-10px)" : "translateY(0)",
-        transition: "all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+          ? `0 30px 60px -15px ${skill.accent}25` 
+          : "0 10px 40px -15px rgba(0,0,0,0.04)",
+        transform: isHovered ? "translateY(-12px)" : "translateY(0)",
+        transition: "all 0.5s cubic-bezier(0.2, 1, 0.3, 1)",
         position: "relative",
         overflow: "hidden"
       }}
     >
-      {/* Background Subtle Accent */}
-      {isHovered && (
-        <div style={{
-          position: "absolute",
-          top: "-20px",
-          right: "-20px",
-          width: "120px",
-          height: "120px",
-          background: skill.accent,
-          opacity: 0.05,
-          borderRadius: "50%",
-          zIndex: 0
-        }} />
-      )}
+      {/* Hover Decoration */}
+      <div style={{
+        position: "absolute",
+        top: "-30px",
+        right: "-30px",
+        width: "140px",
+        height: "140px",
+        background: skill.accent,
+        opacity: isHovered ? 0.08 : 0,
+        borderRadius: "50%",
+        transition: "0.5s ease",
+        zIndex: 0
+      }} />
 
       {/* Icon Box */}
       <div style={{
-        width: "56px",
-        height: "56px",
-        borderRadius: "16px",
+        width: "64px",
+        height: "64px",
+        borderRadius: "20px",
         background: isHovered ? skill.accent : "#f8fafc",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         color: isHovered ? "#ffffff" : skill.accent,
-        marginBottom: "24px",
-        transition: "0.3s",
+        marginBottom: "30px",
+        transition: "0.4s",
         zIndex: 1,
         position: "relative"
       }}>
@@ -157,10 +173,11 @@ const SkillCard = ({ skill }) => {
       </div>
 
       <h3 style={{
-        fontSize: "22px",
+        fontSize: "24px",
         fontWeight: "800",
         color: "#0f172a",
-        marginBottom: "12px",
+        marginBottom: "16px",
+        letterSpacing: "-0.5px",
         zIndex: 1,
         position: "relative"
       }}>
@@ -168,10 +185,10 @@ const SkillCard = ({ skill }) => {
       </h3>
 
       <p style={{
-        fontSize: "15px",
+        fontSize: "16px",
         color: "#64748b",
         lineHeight: "1.7",
-        marginBottom: "24px",
+        marginBottom: "28px",
         zIndex: 1,
         position: "relative"
       }}>
@@ -179,12 +196,12 @@ const SkillCard = ({ skill }) => {
       </p>
 
       {/* Tags */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", zIndex: 1, position: "relative" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", zIndex: 1, position: "relative" }}>
         {skill.tags.map((tag) => (
           <span key={tag} style={{
-            fontSize: "11px",
+            fontSize: "12px",
             fontWeight: "700",
-            padding: "6px 14px",
+            padding: "8px 16px",
             background: isHovered ? "#0f172a" : "#f1f5f9",
             color: isHovered ? "#ffffff" : "#475569",
             borderRadius: "100px",
